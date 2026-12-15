@@ -30,3 +30,8 @@ node_modules/
 !site/**
 
 # Template fonts (subset WOFF2) restore from assets.lock.json like other media.
+
+# Keep the template art and fonts in the repo so it builds on its own
+!assets/template/
+!assets/template/**/*.png
+!assets/template/**/*.woff2

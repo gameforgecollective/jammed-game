@@ -19,7 +19,7 @@ boot_splash/bg_color=Color(0.04706, 0.03922, 0.1098, 1)
 
 
 
-config/name="JAMMED! — A Game Jam Sprint"
+config/name="JAMMED!"
 config/description="A chaotic indie game-jam management game. Build features, chase bugs, keep Mika upright, and ship before the clock wins."
 config/version="1.0.0"
 run/main_scene="res://scenes/jam_main.tscn"

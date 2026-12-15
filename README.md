@@ -1,8 +1,10 @@
-# JAMMED! — A Game Jam Sprint
+# JAMMED!
 
 JAMMED! is a chaotic offline indie game-jam management game made in Godot 4.7.2. Race a ticking deadline with Mika through ideation, production, bug-fixing, polish, and submission while juggling features, runaway bugs, energy, morale, devlogs, and three rival teams.
 
 ## Play
+
+**Play free in your browser:** https://gameforgecollective.github.io/jammed-game/
 
 The downloadable desktop builds are distributed separately from this source repository. The Windows build runs on Windows x86_64; the Linux build runs on Linux x86_64. Extract the ZIP and launch the executable inside.
 

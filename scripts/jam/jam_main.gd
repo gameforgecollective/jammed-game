@@ -1566,7 +1566,7 @@ func _open_how_to_play() -> void:
 func _open_credits() -> void:
 	var content := _open_overlay("credits", 560.0)
 	content.add_child(_label("CREDITS", "H1", Color("#f7f2ff")))
-	content.add_child(_wrapped("JAMMED! — A Game Jam Sprint\n\nA tiny management game about making tiny games. Team Half-Baked is fictional. The deadlines are fictional. The feeling of shipping at 3 AM is very real.", "Body", Color("#e8e0ff")))
+	content.add_child(_wrapped("JAMMED!\n\nA tiny management game about making tiny games. Team Half-Baked is fictional. The deadlines are fictional. The feeling of shipping at 3 AM is very real.", "Body", Color("#e8e0ff")))
 	content.add_child(style.hsep())
 	content.add_child(_label("CODE, ART, MUSIC & TEXT", "Eyebrow", Color("#39e6ff")))
 	content.add_child(_wrapped("Created originally for this project. Every character, icon, background, sound and line of text is original. No licensed IP, no third-party game assets, no real energy-drink sponsors.", "Body", Color("#e8e0ff")))
