@@ -22,6 +22,11 @@ node_modules/
 /assets/**/*.woff
 /assets/**/*.woff2
 
+# JAMMED! original runtime audio
+!assets/audio/
+!assets/audio/*.ogg
+!assets/audio/*.wav
+
 !site/**
 
 # Template fonts (subset WOFF2) restore from assets.lock.json like other media.

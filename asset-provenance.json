@@ -19,7 +19,7 @@
       "source": {
         "starterId": "game-generic-v58"
       },
-      "status": "awaiting-restoration",
+      "status": "present",
       "transformations": [],
       "useEvidence": [
         "project.godot",
@@ -47,7 +47,7 @@
       "source": {
         "starterId": "game-generic-v58"
       },
-      "status": "awaiting-restoration",
+      "status": "present",
       "transformations": [],
       "useEvidence": [
         "scripts/entities/sentinel.gd",
@@ -72,7 +72,7 @@
       "source": {
         "starterId": "game-generic-v58"
       },
-      "status": "awaiting-restoration",
+      "status": "present",
       "transformations": [],
       "useEvidence": [
         "scripts/main.gd"
@@ -96,7 +96,7 @@
       "source": {
         "starterId": "game-generic-v58"
       },
-      "status": "awaiting-restoration",
+      "status": "present",
       "transformations": [],
       "useEvidence": [
         "scripts/main.gd"
@@ -122,7 +122,7 @@
       "source": {
         "starterId": "game-generic-v58"
       },
-      "status": "awaiting-restoration",
+      "status": "present",
       "transformations": [],
       "useEvidence": [
         "assets/template/fonts/ui_bold.tres",
@@ -183,7 +183,7 @@
       "source": {
         "starterId": "game-generic-v58"
       },
-      "status": "awaiting-restoration",
+      "status": "present",
       "transformations": [],
       "useEvidence": [
         "assets/template/fonts/display/generic_eyebrow.tres",
@@ -212,7 +212,7 @@
       "source": {
         "starterId": "game-generic-v58"
       },
-      "status": "awaiting-restoration",
+      "status": "present",
       "transformations": [],
       "useEvidence": [
         "scripts/game/maze_world.gd",
@@ -238,7 +238,7 @@
       "source": {
         "starterId": "game-generic-v58"
       },
-      "status": "awaiting-restoration",
+      "status": "present",
       "transformations": [],
       "useEvidence": [
         "scripts/game/maze_world.gd"
@@ -263,7 +263,7 @@
       "source": {
         "starterId": "game-generic-v58"
       },
-      "status": "awaiting-restoration",
+      "status": "present",
       "transformations": [],
       "useEvidence": [
         "scripts/game/maze_world.gd",
@@ -289,7 +289,7 @@
       "source": {
         "starterId": "game-generic-v58"
       },
-      "status": "awaiting-restoration",
+      "status": "present",
       "transformations": [],
       "useEvidence": [
         "scripts/game/maze_world.gd",
@@ -314,7 +314,7 @@
       "source": {
         "starterId": "game-generic-v58"
       },
-      "status": "awaiting-restoration",
+      "status": "present",
       "transformations": [],
       "useEvidence": [
         "scripts/game/maze_world.gd"
@@ -362,7 +362,7 @@
       "source": {
         "starterId": "game-generic-v58"
       },
-      "status": "awaiting-restoration",
+      "status": "present",
       "transformations": [],
       "useEvidence": [
         "scripts/main.gd"
@@ -386,7 +386,7 @@
       "source": {
         "starterId": "game-generic-v58"
       },
-      "status": "awaiting-restoration",
+      "status": "present",
       "transformations": [],
       "useEvidence": [
         "scripts/main.gd"
@@ -479,7 +479,146 @@
       "retained": 0,
       "shipped": null,
       "used": 0
+    },
+    "visualCoverage": {
+      "approvedRevision": 4,
+      "blueprintId": "gbp_9c5e79409a73f39a93e69af9",
+      "committedRoles": 8,
+      "expectedDigest": "914dc66ad8e3d8bdbb41a17b5fda07d1646f8bc69b3c128a6530615be6887f4c",
+      "fulfilledRoles": 0,
+      "roles": [
+        {
+          "id": "studio-dashboard",
+          "reasons": [
+            "unresolved"
+          ],
+          "status": "unresolved"
+        },
+        {
+          "id": "mika-avatar",
+          "reasons": [
+            "unresolved"
+          ],
+          "status": "unresolved"
+        },
+        {
+          "id": "rival-team-avatars",
+          "reasons": [
+            "unresolved"
+          ],
+          "status": "unresolved"
+        },
+        {
+          "id": "feature-action-cards",
+          "reasons": [
+            "unresolved"
+          ],
+          "status": "unresolved"
+        },
+        {
+          "id": "bug-triage-set",
+          "reasons": [
+            "unresolved"
+          ],
+          "status": "unresolved"
+        },
+        {
+          "id": "deadline-phase-feedback",
+          "reasons": [
+            "unresolved"
+          ],
+          "status": "unresolved"
+        },
+        {
+          "id": "results-endings",
+          "reasons": [
+            "unresolved"
+          ],
+          "status": "unresolved"
+        },
+        {
+          "id": "tutorial-accessibility-cues",
+          "reasons": [
+            "unresolved"
+          ],
+          "status": "unresolved"
+        }
+      ],
+      "search": {
+        "checkedPages": 0,
+        "outcomes": 0,
+        "overflowEvents": 0,
+        "requests": 0
+      },
+      "selectedButUnusedAssets": [],
+      "staleRenderedEvidence": [],
+      "status": "incomplete",
+      "unexplainedFallbacks": [],
+      "unresolvedRoles": [
+        "studio-dashboard",
+        "mika-avatar",
+        "rival-team-avatars",
+        "feature-action-cards",
+        "bug-triage-set",
+        "deadline-phase-feedback",
+        "results-endings",
+        "tutorial-accessibility-cues"
+      ],
+      "visualQuality": "requires_agent_review"
     }
   },
-  "version": 1
+  "version": 1,
+  "visualCoverage": {
+    "attempts": {},
+    "expected": {
+      "approvedRevision": 4,
+      "blueprintId": "gbp_9c5e79409a73f39a93e69af9",
+      "digest": "914dc66ad8e3d8bdbb41a17b5fda07d1646f8bc69b3c128a6530615be6887f4c",
+      "roles": [
+        {
+          "description": "Your compact neon-on-dark workspace needs readable phase, deadline, score, energy, morale, hype, engagement, and rival-progress displays across desktop, gamepad, and landscape-phone play.",
+          "id": "studio-dashboard",
+          "label": "Desktop studio dashboard"
+        },
+        {
+          "description": "Your buddy Mika needs an expressive flat-vector avatar with procedural bobbing, blinking, expressions, and squash-and-stretch reactions that clearly communicate morale and story beats.",
+          "id": "mika-avatar",
+          "label": "Mika reaction avatar"
+        },
+        {
+          "description": "Your three rival teams need distinct, readable flat-vector identities and procedural reactions for taunts, pressure events, progress changes, and the final four-team ranking.",
+          "id": "rival-team-avatars",
+          "label": "Three rival team avatars"
+        },
+        {
+          "description": "Your feature cards and clickable work actions need consistent labeled symbols, states, costs, benefits, shortcuts, focus treatment, and touch/gamepad readability.",
+          "id": "feature-action-cards",
+          "label": "Feature cards and work actions"
+        },
+        {
+          "description": "Your drag-and-drop triage needs clearly differentiated bug cards and matching debug tools, with labeled colorblind-safe cues, escalating fault states, valid-drop feedback, and crash warnings.",
+          "id": "bug-triage-set",
+          "label": "Bug cards and debug tools"
+        },
+        {
+          "description": "Your prominent countdown, phase transitions, milestone celebrations, risky pushes, urgent warnings, submission moment, particles, and screen shake need cohesive high-impact procedural feedback with reduced-motion alternatives.",
+          "id": "deadline-phase-feedback",
+          "label": "Deadline and phase feedback"
+        },
+        {
+          "description": "Your results flow needs a readable four-team ranking, scoring breakdown, memorable postmortem, and distinct treatment for each ending without compromising fast restart.",
+          "id": "results-endings",
+          "label": "Rankings, postmortem, and ending visuals"
+        },
+        {
+          "description": "Your skippable first-play tutorial and interface cues need clear mouse, keyboard, gamepad, and touch guidance plus high-contrast, larger-text, labeled-icon, and reduced-motion variants.",
+          "id": "tutorial-accessibility-cues",
+          "label": "Tutorial and accessibility cues"
+        }
+      ]
+    },
+    "overflowEvents": 0,
+    "resolutions": {},
+    "version": 1
+  }
 }

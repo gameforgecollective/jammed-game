@@ -7,17 +7,33 @@ const MAX_UI_VOICES := 2
 # Optional resource paths. Empty means intentionally silent; add project audio
 # here or call register_cue() after importing an AudioStream resource.
 const CUES := {
-	"music.title": {"path": "", "kind": "music"},
-	"music.gameplay": {"path": "", "kind": "music"},
-	"ui.confirm": {"path": "", "bus": "UI"},
-	"ui.cancel": {"path": "", "bus": "UI"},
-	"player.action": {"path": "", "bus": "SFX"},
-	"enemy.impact": {"path": "", "bus": "SFX"},
-	"score.reward": {"path": "", "bus": "SFX"},
-	"game.pause": {"path": "", "bus": "UI"},
-	"game.victory": {"path": "", "bus": "SFX"},
-	"game.defeat": {"path": "", "bus": "SFX"},
+	"music.title": {"path": "res://assets/audio/music_title.ogg", "kind": "music"},
+	"music.gameplay": {"path": "res://assets/audio/music_gameplay.ogg", "kind": "music"},
+	"ui.confirm": {"path": "res://assets/audio/ui_confirm.wav", "bus": "UI"},
+	"ui.cancel": {"path": "res://assets/audio/ui_cancel.wav", "bus": "UI"},
+	"player.action": {"path": "res://assets/audio/jam_action.wav", "bus": "SFX"},
+	"enemy.impact": {"path": "res://assets/audio/jam_bug.wav", "bus": "SFX"},
+	"score.reward": {"path": "res://assets/audio/jam_fix.wav", "bus": "SFX"},
+	"game.pause": {"path": "res://assets/audio/game_pause.wav", "bus": "UI"},
+	"game.victory": {"path": "res://assets/audio/game_victory.wav", "bus": "SFX"},
+	"game.defeat": {"path": "res://assets/audio/game_defeat.wav", "bus": "SFX"},
+	"jam.action": {"path": "res://assets/audio/jam_action.wav", "bus": "SFX"},
+	"jam.build": {"path": "res://assets/audio/jam_build.wav", "bus": "SFX"},
+	"jam.bug": {"path": "res://assets/audio/jam_bug.wav", "bus": "SFX"},
+	"jam.fix": {"path": "res://assets/audio/jam_fix.wav", "bus": "SFX"},
+	"jam.wrong": {"path": "res://assets/audio/jam_wrong.wav", "bus": "SFX"},
+	"jam.crash": {"path": "res://assets/audio/jam_crash.wav", "bus": "SFX"},
+	"jam.phase": {"path": "res://assets/audio/jam_phase.wav", "bus": "SFX"},
+	"jam.tick": {"path": "res://assets/audio/jam_tick.wav", "bus": "UI"},
+	"jam.ship": {"path": "res://assets/audio/jam_ship.wav", "bus": "SFX"},
+	"jam.coffee": {"path": "res://assets/audio/jam_coffee.wav", "bus": "SFX"},
+	"jam.crunch": {"path": "res://assets/audio/jam_crunch.wav", "bus": "SFX"},
+	"jam.morale": {"path": "res://assets/audio/jam_morale.wav", "bus": "SFX"},
+	"jam.event": {"path": "res://assets/audio/jam_event.wav", "bus": "UI"},
+	"jam.rival": {"path": "res://assets/audio/jam_rival.wav", "bus": "SFX"},
 }
+
+const BASE_GAINS_DB := {"Music": 9.5424, "SFX": 6.0206, "UI": 6.0206}
 
 var _streams: Dictionary = {}
 var _music_players: Array[BrowserBgmPlayer] = []
@@ -122,6 +138,14 @@ func _input(event: InputEvent) -> void:
 func unlock_audio() -> void:
 	# Called from a real button/input gesture; no dummy cue is required.
 	_unlocked = true
+
+
+func is_unlocked() -> bool:
+	return _unlocked
+
+
+func get_current_music() -> String:
+	return _music_cue
 
 
 func play_music(cue_id: String, crossfade_seconds: float = 0.35) -> bool:
@@ -248,15 +272,34 @@ func _claim_voice(players: Array) -> AudioStreamPlayer:
 
 func _load_streams() -> void:
 	for cue_id: String in CUES:
-		register_cue(cue_id, str(CUES[cue_id].path))
+		var path := str(CUES[cue_id].path)
+		if path.is_empty() or not ResourceLoader.exists(path):
+			continue
+		var stream := ResourceLoader.load(path) as AudioStream
+		if stream is AudioStreamOggVorbis:
+			(stream as AudioStreamOggVorbis).loop = true
+		elif stream is AudioStreamWAV and str(CUES[cue_id].get("kind", "")) == "music":
+			var wav := stream as AudioStreamWAV
+			wav.loop_mode = AudioStreamWAV.LOOP_FORWARD
+			wav.loop_begin = 0
+			wav.loop_end = int(wav.get_length() * wav.mix_rate)
+		register_stream(cue_id, stream)
 
 
 func _ensure_buses() -> void:
 	for bus_name: String in ["Music", "SFX", "UI"]:
-		if AudioServer.get_bus_index(bus_name) >= 0:
-			continue
-		AudioServer.add_bus()
-		AudioServer.set_bus_name(AudioServer.bus_count - 1, bus_name)
+		if AudioServer.get_bus_index(bus_name) < 0:
+			AudioServer.add_bus()
+			AudioServer.set_bus_name(AudioServer.bus_count - 1, bus_name)
+		var index := AudioServer.get_bus_index(bus_name)
+		var has_amplify := false
+		for effect_index: int in AudioServer.get_bus_effect_count(index):
+			if AudioServer.get_bus_effect(index, effect_index) is AudioEffectAmplify:
+				has_amplify = true
+		if not has_amplify:
+			var amplify := AudioEffectAmplify.new()
+			amplify.volume_db = float(BASE_GAINS_DB[bus_name])
+			AudioServer.add_bus_effect(index, amplify)
 
 
 func _apply_bus_settings() -> void:
